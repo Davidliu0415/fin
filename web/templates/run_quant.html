@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>运行量化 - Fin Quant</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">A股量化执行</p>
+          <h1>实时量化进度</h1>
+        </div>
+        <div class="actions">
+          <a class="button-link" href="/">返回首页</a>
+          <button id="restartRunBtn" type="button">重新运行</button>
+        </div>
+      </header>
+
+      <main class="run-page">
+        <section class="metrics">
+          <article class="metric">
+            <span>运行状态</span>
+            <strong id="runStatus">准备中</strong>
+            <small id="runElapsed">-</small>
+          </article>
+          <article class="metric">
+            <span>当前步骤</span>
+            <strong id="currentStep">等待启动</strong>
+            <small id="stepTime">-</small>
+          </article>
+          <article class="metric">
+            <span>候选数量</span>
+            <strong id="runCount">-</strong>
+            <small id="runTradeDate">-</small>
+          </article>
+          <article class="metric">
+            <span>错误状态</span>
+            <strong id="errorState">无</strong>
+            <small id="errorHint">-</small>
+          </article>
+        </section>
+
+        <section class="layout run-layout">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>执行步骤</h2>
+              <span id="streamState" class="pill">连接中</span>
+            </div>
+            <div id="stepList" class="step-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>运行结果</h2>
+              <span id="resultState" class="pill">等待</span>
+            </div>
+            <div id="resultBox" class="result-box empty">等待量化结果</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>实时日志</h2>
+            <button id="clearLogBtn" type="button">清空日志</button>
+          </div>
+          <pre id="logBox" class="run-log"></pre>
+        </section>
+
+        <section id="errorPanel" class="panel error-panel hidden">
+          <div class="panel-head">
+            <h2>报错原因</h2>
+            <span class="pill negative">ERROR</span>
+          </div>
+          <pre id="errorBox" class="run-log error-log"></pre>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/run_quant.js"></script>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fin Quant Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">A股量化投资</p>
+          <h1>个人投资仪表盘</h1>
+        </div>
+        <div class="actions">
+          <button id="refreshBtn" type="button">刷新</button>
+          <button id="runBtn" type="button">运行量化</button>
+          <button id="aiBtn" type="button">DeepSeek分析</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="metrics" aria-label="系统状态">
+          <article class="metric">
+            <span>数据库</span>
+            <strong id="dbStatus">检查中</strong>
+            <small id="dbMeta">-</small>
+          </article>
+          <article class="metric">
+            <span>最新交易日</span>
+            <strong id="tradeDate">-</strong>
+            <small id="recommendCount">-</small>
+          </article>
+          <article class="metric">
+            <span>复盘胜率</span>
+            <strong id="winRate">-</strong>
+            <small id="reviewMeta">-</small>
+          </article>
+          <article class="metric">
+            <span>新闻情绪</span>
+            <strong id="marketSentiment">-</strong>
+            <small id="newsSource">-</small>
+          </article>
+        </section>
+
+        <section class="layout">
+          <div class="panel wide">
+            <div class="panel-head">
+              <h2>最新10只候选</h2>
+              <span id="llmStatus" class="pill">LLM -</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>排名</th>
+                    <th>代码</th>
+                    <th>名称</th>
+                    <th>参考价</th>
+                    <th>涨幅</th>
+                    <th>RSI</th>
+                    <th>新闻</th>
+                    <th>主力净流入</th>
+                    <th>评分</th>
+                    <th>复盘</th>
+                  </tr>
+                </thead>
+                <tbody id="stockRows">
+                  <tr><td colspan="10" class="empty">加载中</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="panel">
+            <div class="panel-head">
+              <h2>纯量化三强</h2>
+              <span class="pill">不调用大模型</span>
+            </div>
+            <div id="quantTop3" class="pick-list"></div>
+          </aside>
+        </section>
+
+        <section class="layout bottom">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>市场新闻</h2>
+              <span id="newsScore" class="pill">-</span>
+            </div>
+            <div id="newsList" class="news-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>DeepSeek组合观点</h2>
+              <span id="aiModel" class="pill">-</span>
+            </div>
+            <pre id="aiOutput" class="ai-output">等待分析</pre>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ stock_name }} - 个股量化分析</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <div
+      id="stockApp"
+      class="app-shell stock-shell"
+      data-ts-code="{{ ts_code }}"
+      data-trade-date="{{ trade_date }}"
+      data-page-error="{{ page_error }}"
+    >
+      <header class="topbar detail-topbar">
+        <div>
+          <p class="eyebrow">A股量化投资 / 个股详情</p>
+          <h1 id="stockTitle">{{ stock_name }}</h1>
+          <p id="stockMeta" class="page-subtitle">{{ ts_code }} · 推荐交易日 {{ trade_date }}</p>
+        </div>
+        <div class="actions">
+          <a class="button-link" href="/">返回看板</a>
+          <button id="refreshChartBtn" type="button">刷新行情</button>
+          <button id="aiDetailBtn" type="button">生成融合建议</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="detailError" class="error-banner hidden" role="alert"></section>
+
+        <section class="metrics detail-metrics" aria-label="个股量化概览">
+          <article class="metric">
+            <span>最新收盘</span>
+            <strong id="lastClose">-</strong>
+            <small id="closeDate">加载中</small>
+          </article>
+          <article class="metric">
+            <span>量化评分</span>
+            <strong id="quantScore">-</strong>
+            <small id="rankMeta">-</small>
+          </article>
+          <article class="metric">
+            <span>预测置信度</span>
+            <strong id="predictionConfidence">-</strong>
+            <small id="horizonMeta">1-5 个交易日</small>
+          </article>
+          <article class="metric">
+            <span>风险收益比</span>
+            <strong id="rewardRisk">-</strong>
+            <small id="predictionStatus">等待量化计算</small>
+          </article>
+        </section>
+
+        <section class="stock-workspace">
+          <div class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <h2>60 日 K 线与交易区间</h2>
+                <p class="panel-note">绿色为纯量化区间，青色为融合区间，红色为卖出与止损参考。</p>
+              </div>
+              <span id="chartStatus" class="pill">加载中</span>
+            </div>
+            <div id="stockChart" class="stock-chart" aria-label="股票 K 线图"></div>
+          </div>
+
+          <aside class="panel trade-panel">
+            <div class="panel-head">
+              <h2>纯量化交易计划</h2>
+              <span class="pill">不调用大模型</span>
+            </div>
+            <div id="tradePlan" class="trade-plan-content">
+              <p class="empty">正在计算买卖区间...</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="detail-lower">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>量化信号</h2>
+              <span id="indicatorSummary" class="pill">-</span>
+            </div>
+            <div id="signalList" class="signal-list">
+              <p class="empty">等待指标结果</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>数据覆盖</h2>
+              <span id="sourceCoverage" class="pill">加载中</span>
+            </div>
+            <div id="sourceStatusList" class="source-status-list">
+              <p class="empty">正在检查 Tushare 数据源</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="fusion-grid" aria-label="双路融合交易建议">
+          <article class="panel">
+            <div class="panel-head">
+              <h2>纯量化结果</h2>
+              <span class="pill">默认加载</span>
+            </div>
+            <div id="quantitativeSummary" class="fusion-output">等待量化结果</div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <h2>大模型独立分析</h2>
+              <span id="detailAiModel" class="pill">手动调用</span>
+            </div>
+            <div id="aiPlanOutput" class="fusion-output">点击“生成融合建议”后调用 DeepSeek。</div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <h2>最终融合区间</h2>
+              <span class="pill">价格边界校验</span>
+            </div>
+            <div id="fusionPlanOutput" class="fusion-output">融合结果会叠加到 K 线图。</div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/vendor/echarts.min.js"></script>
+    <script src="/static/stock_detail.js"></script>
+  </body>
+</html>
